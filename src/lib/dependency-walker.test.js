@@ -1,6 +1,6 @@
 'use strict';
 const { expect } = require('../../test/setup');
-const { HalModuleParser, firmwareTestHelper, ModuleInfo } = require('binary-version-reader');
+const { HalModuleParser, firmwareTestHelper, ModuleInfo } = require('@particle/binary-version-reader');
 const { sortBinariesByDependency } = require('./dependency-walker');
 describe('_sortBinariesByDependency', () => {
 

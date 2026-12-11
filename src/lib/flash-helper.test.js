@@ -1,6 +1,6 @@
 'use strict';
 const { expect, sinon } = require('../../test/setup');
-const { HalModuleParser, firmwareTestHelper, ModuleInfo, createAssetModule } = require('binary-version-reader');
+const { HalModuleParser, firmwareTestHelper, ModuleInfo, createAssetModule } = require('@particle/binary-version-reader');
 const chalk = require('chalk');
 const usbUtils = require('../cmd/usb-util');
 const {

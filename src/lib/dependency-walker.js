@@ -1,5 +1,5 @@
 'use strict';
-const { ModuleInfo } = require('binary-version-reader');
+const { ModuleInfo } = require('@particle/binary-version-reader');
 
 class DependencyWalker {
 	constructor({ modules, log }) {

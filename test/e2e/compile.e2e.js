@@ -9,7 +9,7 @@ const {
 	PATH_FIXTURES_PROJECTS_DIR,
 	PATH_FIXTURES_LIBRARIES_DIR, PATH_FIXTURES_THIRDPARTY_OTA_DIR
 } = require('../lib/env');
-const { unpackApplicationAndAssetBundle } = require('binary-version-reader');
+const { unpackApplicationAndAssetBundle } = require('@particle/binary-version-reader');
 
 
 describe('Compile Commands', () => {
