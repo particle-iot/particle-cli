@@ -31,7 +31,7 @@
         "particle-api-js": "^12.0.3",
         "particle-commands": "^1.0.7",
         "particle-library-manager": "^1.1.1",
-        "particle-usb": "^4.1.0",
+        "particle-usb": "^4.4.0",
         "safe-buffer": "^5.2.0",
         "semver": "^7.5.2",
         "serialport": "~10.4.0",
@@ -7680,14 +7680,13 @@
       }
     },
     "node_modules/particle-usb": {
-      "version": "4.3.1",
-      "resolved": "https://registry.npmjs.org/particle-usb/-/particle-usb-4.3.1.tgz",
-      "integrity": "sha512-hrgZbCb+OEwIVaFOoI61wBt2ZoDtLPG39A+Jj7BSg5biL0uLG8h0izwQzKfPmkODMtSW8nt57RyDkb9I6VF1NQ==",
+      "version": "4.4.0",
+      "resolved": "https://registry.npmjs.org/particle-usb/-/particle-usb-4.4.0.tgz",
+      "integrity": "sha512-vcrc4tzvru69F2G8TO+Gt1/aaCk4Z1W+8PREafHNN1Sji7AieWBfHn4azu8J42nlRj3OAXPAwS/gV0Txgt1onw==",
       "license": "Apache-2.0",
       "dependencies": {
-        "@particle/device-os-protobuf": "^2.10.1",
-        "ip-address": "^9.0.5",
-        "protobufjs": "^6.11.4",
+        "@particle/device-os-protobuf": "^4.1.1",
+        "ip-address": "^10.7.7",
         "usb": "^2.11.0"
       },
       "engines": {
@@ -7695,7 +7694,7 @@
         "npm": ">=10"
       },
       "peerDependencies": {
-        "@particle/device-constants": "^4.1.0"
+        "@particle/device-constants": "^4.2.1"
       }
     },
     "node_modules/path-exists": {
