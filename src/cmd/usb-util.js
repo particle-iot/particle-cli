@@ -327,7 +327,7 @@ async function getOneUsbDevice({ idOrName, api, ui = new UI(), flashMode, platfo
 	const dfuModes = ['DFU'];
 	if (idOrName) {
 		const device = await openUsbDeviceByIdOrName(idOrName, api, { dfuMode: true });
-		await checkFlashMode({ flashMode, device });
+		await checkFlashMode({ flashMode, device, ui });
 		return device;
 	}
 

@@ -35,7 +35,10 @@ describe('USB Utilities', () => {
 	 */
 	function loadUsbUtils(devices) {
 		return proxyquire('./usb-util', {
-			'particle-usb': { getDevices: sinon.stub().resolves(devices) },
+			'particle-usb': {
+				getDevices: sinon.stub().resolves(devices),
+				openDeviceById: sinon.stub().callsFake(async (id) => devices.find(d => d._id === id))
+			},
 			'./device-util': { getDevice: sinon.stub().resolves({ name: 'my-device' }) }
 		});
 	}
@@ -73,6 +76,17 @@ describe('USB Utilities', () => {
 
 			expect(device).to.equal(devices[1]);
 			expect(prompt).to.have.property('callCount', 1);
+		});
+
+		it('explains the required mode when a device chosen by id is in the wrong mode and the caller passes no ui', async () => {
+			const usbUtils = loadUsbUtils(devices);
+			const UI = require('../lib/ui');
+			const logDFUModeRequired = sinon.stub(UI.prototype, 'logDFUModeRequired');
+
+			const result = usbUtils.getOneUsbDevice({ idOrName: argon.id, flashMode: 'DFU' });
+
+			await expect(result).to.be.rejectedWith('Put the device in DFU mode and try again');
+			expect(logDFUModeRequired).to.have.property('callCount', 1);
 		});
 
 		it('returns the only attached device without prompting', async () => {

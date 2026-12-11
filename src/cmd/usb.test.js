@@ -218,6 +218,21 @@ describe('USB Commands', () => {
 		});
 	});
 
+	describe('cloudStatus', () => {
+		it('selects the device using its own ui', async () => {
+			const executeWithUsbDevice = sandbox.stub().resolves();
+			const UsbCommands = proxyquire('./usb', {
+				'./usb-util': { executeWithUsbDevice }
+			});
+			const usbCommands = new UsbCommands({});
+
+			await usbCommands.cloudStatus({ params: {} });
+
+			expect(executeWithUsbDevice).to.have.property('callCount', 1);
+			expect(executeWithUsbDevice.firstCall.args[0].args.ui).to.equal(usbCommands.ui);
+		});
+	});
+
 	describe('sendRequest', () => {
 		let UsbCommands;
 		let usbCommands;
