@@ -5,7 +5,7 @@ const path = require('path');
 const os = require('os');
 const request = require('request');
 const fs = require('fs-extra');
-const { HalModuleParser } = require('binary-version-reader');
+const { HalModuleParser } = require('@particle/binary-version-reader');
 
 /**
  * Download the binaries for the given platform and version by default the latest version is downloaded

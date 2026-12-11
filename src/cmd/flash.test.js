@@ -8,7 +8,7 @@ const FlashCommand = require('./flash');
 const BundleCommand = require('./bundle');
 const { PATH_TMP_DIR } = require('../../test/lib/env');
 const deviceOsUtils = require('../lib/device-os-version-util');
-const { firmwareTestHelper, createAssetModule, ModuleInfo, HalModuleParser } = require('binary-version-reader');
+const { firmwareTestHelper, createAssetModule, ModuleInfo, HalModuleParser } = require('@particle/binary-version-reader');
 
 describe('FlashCommand', () => {
 	let flash;

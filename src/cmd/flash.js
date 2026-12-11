@@ -1,6 +1,6 @@
 'use strict';
 const fs = require('fs-extra');
-const { ModuleInfo } = require('binary-version-reader');
+const { ModuleInfo } = require('@particle/binary-version-reader');
 const { errors: { usageError } } = require('../app/command-processor');
 const usbUtils = require('./usb-util');
 const CLICommandBase = require('./base');

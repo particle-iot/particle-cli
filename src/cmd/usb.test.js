@@ -233,6 +233,54 @@ describe('USB Commands', () => {
 		});
 	});
 
+	describe('_cloudStatus', () => {
+		/**
+		 * @param {object} usbUtil stubs for the usb-util module
+		 * @returns {object} a UsbCommands instance with its spinner and console output silenced
+		 */
+		function createUsbCommands(usbUtil) {
+			const UsbCommands = proxyquire('./usb', { './usb-util': usbUtil });
+			const usbCommands = new UsbCommands({});
+			usbCommands.newSpin = sandbox.stub().returns({ start: sandbox.stub() });
+			usbCommands.stopSpin = sandbox.stub();
+			return usbCommands;
+		}
+
+		it('reconnects to the device and keeps polling when it stops responding', async () => {
+			const consoleLog = sandbox.stub(console, 'log');
+			const unresponsive = {
+				isOpen: true,
+				getCloudConnectionStatus: sandbox.stub().rejects(new Error('IN control transfer failed'))
+			};
+			const reopened = {
+				isOpen: true,
+				getCloudConnectionStatus: sandbox.stub().resolves('CONNECTED'),
+				close: sandbox.stub().resolves()
+			};
+			const reopenDevice = sandbox.stub().resolves(reopened);
+			const usbCommands = createUsbCommands({ reopenDevice });
+
+			await usbCommands._cloudStatus(unresponsive, 'connected', 200);
+
+			expect(reopenDevice).to.have.been.calledOnceWithExactly(unresponsive);
+			expect(unresponsive.getCloudConnectionStatus).to.have.property('callCount', 1);
+			expect(consoleLog).to.have.been.calledOnceWithExactly('connected');
+			expect(reopened.close).to.have.property('callCount', 1);
+		});
+
+		it('times out when the device never reports the awaited status', async () => {
+			const device = {
+				isOpen: true,
+				getCloudConnectionStatus: sandbox.stub().resolves('CONNECTING')
+			};
+			const reopenDevice = sandbox.stub();
+			const usbCommands = createUsbCommands({ reopenDevice });
+
+			await expect(usbCommands._cloudStatus(device, 'connected', 20)).to.be.rejectedWith('Timed out waiting for status');
+			expect(reopenDevice).to.have.property('callCount', 0);
+		});
+	});
+
 	describe('sendRequest', () => {
 		let UsbCommands;
 		let usbCommands;

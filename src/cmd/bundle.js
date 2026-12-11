@@ -9,7 +9,7 @@ const {
 	createEnvVarsAssetModule,
 	HalModuleParser,
 	ENV_ASSET_NAME
-} = require('binary-version-reader');
+} = require('@particle/binary-version-reader');
 const utilities = require('../lib/utilities');
 const os = require('os');
 const temp = require('temp').track();

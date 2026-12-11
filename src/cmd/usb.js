@@ -8,7 +8,8 @@ const {
 	TimeoutError,
 	DeviceProtectionError,
 	forEachUsbDevice,
-	executeWithUsbDevice
+	executeWithUsbDevice,
+	reopenDevice
 } = require('./usb-util');
 const { systemSupportsUdev, udevRulesInstalled, installUdevRules } = require('./udev');
 const { platformForId, isKnownPlatformId } = require('../lib/platform');
@@ -312,17 +313,26 @@ module.exports = class UsbCommand extends CLICommandBase {
 		}
 
 		const endTime = Date.now() + timeout;
+		const originalDevice = device;
 
-		while (Date.now() < endTime) {
-			try {
-				status = await device.getCloudConnectionStatus();
+		try {
+			while (Date.now() < endTime) {
+				try {
+					status = await device.getCloudConnectionStatus();
+				} catch (_err) {
+					// The device stops answering when it resets, so wait for it to come back
+					device = await reopenDevice(device);
+					continue;
+				}
 				if (status.toLowerCase() === until) {
 					this.stopSpin();
 					console.log(status.toLowerCase());
 					return;
 				}
-			} catch (_err) {
-				// Ignore error and continue polling
+			}
+		} finally {
+			if (device !== originalDevice && device.isOpen) {
+				await device.close();
 			}
 		}
 

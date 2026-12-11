@@ -12,7 +12,7 @@ const {
 	ModuleInfo,
 	listModuleExtensions,
 	removeModuleExtensions
-} = require('binary-version-reader');
+} = require('@particle/binary-version-reader');
 const utilities = require('../lib/utilities');
 const ensureError = utilities.ensureError;
 const filenameNoExt = utilities.filenameNoExt;
