@@ -294,7 +294,7 @@ module.exports = class UsbCommand extends CLICommandBase {
 	async cloudStatus(args) {
 		const { until, timeout, params: { device } } = args;
 		await executeWithUsbDevice({
-			args: { idOrName: device, api: this._api, auth: this._auth }, // device here is the id
+			args: { idOrName: device, api: this._api, auth: this._auth, ui: this.ui }, // device here is the id
 			func: (dev) => this._cloudStatus(dev, until, timeout),
 			dfuMode: false
 		});

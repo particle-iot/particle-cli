@@ -49,7 +49,7 @@ module.exports = class WiFiCommands extends CLICommandBase {
 	async addNetwork(args) {
 		this.file = args.file;
 		return await usbUtils.executeWithUsbDevice({
-			args: { api: this.api, auth: this.auth },
+			args: { api: this.api, auth: this.auth, ui: this.ui },
 			func: async (device) => {
 				await this._compatCheck(device);
 
@@ -68,7 +68,7 @@ module.exports = class WiFiCommands extends CLICommandBase {
 	async joinNetwork(args) {
 		this.file = args.file;
 		return await usbUtils.executeWithUsbDevice({
-			args: { api: this.api, auth: this.auth },
+			args: { api: this.api, auth: this.auth, ui: this.ui },
 			func: async (device) => {
 				await this._compatCheck(device);
 
@@ -99,7 +99,7 @@ module.exports = class WiFiCommands extends CLICommandBase {
 	async joinKnownNetwork(args) {
 		this.file = args.file;
 		return await usbUtils.executeWithUsbDevice({
-			args: { api: this.api, auth: this.auth },
+			args: { api: this.api, auth: this.auth, ui: this.ui },
 			func: async (device) => {
 				await this._compatCheck(device);
 
@@ -129,7 +129,7 @@ module.exports = class WiFiCommands extends CLICommandBase {
 
 	async clearNetworks() {
 		return await usbUtils.executeWithUsbDevice({
-			args: { api: this.api, auth: this.auth },
+			args: { api: this.api, auth: this.auth, ui: this.ui },
 			func: async (device) => {
 				await this._compatCheck(device);
 
@@ -144,7 +144,7 @@ module.exports = class WiFiCommands extends CLICommandBase {
 
 	async listNetworks() {
 		return await usbUtils.executeWithUsbDevice({
-			args: { api: this.api, auth: this.auth },
+			args: { api: this.api, auth: this.auth, ui: this.ui },
 			func: async (device) => {
 				await this._compatCheck(device);
 
@@ -181,7 +181,7 @@ module.exports = class WiFiCommands extends CLICommandBase {
 			throw new Error('Please provide a network name to remove using the --ssid flag.');
 		}
 		return await usbUtils.executeWithUsbDevice({
-			args: { api: this.api, auth: this.auth },
+			args: { api: this.api, auth: this.auth, ui: this.ui },
 			func: async (device) => {
 				await this._compatCheck(device);
 
@@ -198,7 +198,7 @@ module.exports = class WiFiCommands extends CLICommandBase {
 
 	async getCurrentNetwork() {
 		return await usbUtils.executeWithUsbDevice({
-			args: { api: this.api, auth: this.auth },
+			args: { api: this.api, auth: this.auth, ui: this.ui },
 			func: async (device) => {
 				await this._compatCheck(device);
 

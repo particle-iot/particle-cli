@@ -1,5 +1,6 @@
 'use strict';
 const { spin } = require('../app/ui');
+const UI = require('../lib/ui');
 const { getDevice, isDeviceId } = require('./device-util');
 const { systemSupportsUdev, promptAndInstallUdevRules } = require('./udev');
 const { delay, asyncMapSeries } = require('../lib/utilities');
@@ -320,7 +321,7 @@ async function getUsbDevices({ dfuMode = false } = {}){
 	}
 }
 
-async function getOneUsbDevice({ idOrName, api, ui, flashMode, platformId }) {
+async function getOneUsbDevice({ idOrName, api, ui = new UI(), flashMode, platformId }) {
 	let usbDevice;
 	const normalModes = ['NORMAL', 'LISTENING', ''];
 	const dfuModes = ['DFU'];
