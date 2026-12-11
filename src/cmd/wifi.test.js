@@ -525,4 +525,28 @@ describe('Wifi Commands', () => {
 		});
 	});
 
+	describe('device selection', () => {
+		const commands = {
+			addNetwork: [{}],
+			joinNetwork: [{}],
+			joinKnownNetwork: [{}],
+			clearNetworks: [],
+			listNetworks: [],
+			removeNetwork: [{ ssid: 'network1' }],
+			getCurrentNetwork: []
+		};
+
+		Object.entries(commands).forEach(([command, args]) => {
+			it(`${command} selects the device using its own ui`, async () => {
+				const executeWithUsbDevice = sinon.stub(usbUtils, 'executeWithUsbDevice').resolves();
+				const wifiCommands = new WiFiCommands({ ui });
+
+				await wifiCommands[command](...args);
+
+				expect(executeWithUsbDevice).to.have.property('callCount', 1);
+				expect(executeWithUsbDevice.firstCall.args[0].args.ui).to.equal(ui);
+			});
+		});
+	});
+
 });
