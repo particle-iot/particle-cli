@@ -1,12 +1,12 @@
 {
   "name": "particle-cli",
-  "version": "3.52.5",
+  "version": "3.52.6",
   "lockfileVersion": 3,
   "requires": true,
   "packages": {
     "": {
       "name": "particle-cli",
-      "version": "3.52.5",
+      "version": "3.52.6",
       "license": "Apache-2.0",
       "dependencies": {
         "@particle/binary-version-reader": "^6.0.0",

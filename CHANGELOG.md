@@ -1,5 +1,11 @@
 # Changelog
 
+# 3.52.6 - Dec 14 2026
+* Bump security updates for dependencies.
+* Update binary-version-reader 
+* fix show device picker for usb comands.
+
+
 # 3.52.5 - Nov 04 2026
 * Bump @yao-pkg/pkg to bundle Node 22.23.4, which distrusts eMudhra root certs and includes the Brotli fix (CVE-2026-111497)
 
