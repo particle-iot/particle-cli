@@ -1,6 +1,6 @@
 ## Releasing a new version
 
-- Checkout the `master` branch
+- Checkout the `main` branch
 
 	- Files have been updated and committed prior to this step.
 
@@ -10,7 +10,7 @@
 	- e.g. going from 1.28.1 to 1.28.2 use `npm version patch`
 	- e.g. going from 1.28.2 to 1.29.0 use `npm version minor`
 
-- `git push origin master --follow-tags`
+- `git push origin main --follow-tags`
 
 	- This will push the commits and tag created in the previous steps.
 
@@ -29,5 +29,5 @@
   - `npm version <major | minor | patch>`
   - Make sure to remove the created tag with `git tag -d vX.Y.Z` to prevent publishing to production.
   - Then, push the changes to staging again.
-  - Once you are happy with the changes, you can proceed to merge the changes to master, remember to remove the version commit you just created.
+  - Once you are happy with the changes, you can proceed to merge the changes to main, remember to remove the version commit you just created.
   - The executables will be available on `binaries.staging.particle.io/particle-cli/` for testing.
