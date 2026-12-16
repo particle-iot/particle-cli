@@ -558,7 +558,8 @@ function stringify(err){
 	return _.isString(err) ? err : util.inspect(err);
 }
 
-// Adapted from: https://github.com/bcoe/yargs/blob/master/lib/validation.js#L83-L110
+// Originally adapted from yargs 3.31 strict-mode check (heavily modified since):
+// https://github.com/yargs/yargs/blob/v3.31.0/lib/validation.js#L93-L123
 function checkForUnknownArguments(yargs, argv, command){
 	const aliasLookup = {};
 	const flags = yargs.getOptions().key;
